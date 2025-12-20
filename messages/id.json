@@ -1,7 +1,0 @@
-{
-	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Halo, {name} dari id!",
-	"signin_title": "Masuk ke platform kami",
-	"test": "ini adalah test",
-	"test2": "ini adalah test2"
-}

@@ -13,8 +13,12 @@ const config = {
 		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 		adapter: adapter({
 			fallback: 'app.html' // may differ from host to host
-		})
-	}
+		}),
+
+		alias: {
+			$msgs: 'src/lib/paraglide/messages'
+		}
+	},
 };
 
 export default config;

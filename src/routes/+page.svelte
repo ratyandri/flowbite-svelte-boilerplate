@@ -1,17 +1,15 @@
 <script>
 	import LanguageSwitcher from '$lib/components/shared/LanguageSwitcher.svelte';
 	import ThemeSwitcher from '$lib/components/shared/ThemeSwitcher.svelte';
-	import { m } from '$lib/paraglide/messages';
 	import {
 		Button,
 		ButtonGroup,
-		Card,
-		DarkMode,
-		Input,
+		Card, Input,
 		InputAddon,
 		Label
 	} from 'flowbite-svelte';
 	import { EyeOutline, EyeSlashOutline } from 'flowbite-svelte-icons';
+	import { m } from '$msgs';
 
 	let show = $state(false);
 </script>
@@ -20,9 +18,9 @@
 	<Card class="mx-2">
 		<div class="inline-flex w-full mt-4">
 			<div class="ml-2">
-				<h3 class="text-xl font-medium text-gray-900 dark:text-white">{m.signin_title()}</h3>
+				<h3 class="text-xl font-medium text-gray-900 dark:text-white">{m['home.signin_title']()}</h3>
 			</div>
-			<div class="ms-auto">
+			<div class="ms-auto mx-2 inline-flex space-x-2">
 				<ThemeSwitcher />
 				<LanguageSwitcher />
 			</div>
