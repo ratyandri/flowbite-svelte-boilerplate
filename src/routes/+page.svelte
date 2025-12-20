@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import LanguageSwitcher from '$lib/components/shared/LanguageSwitcher.svelte';
 	import ThemeSwitcher from '$lib/components/shared/ThemeSwitcher.svelte';
 	import {
@@ -12,6 +12,14 @@
 	import { m } from '$msgs';
 
 	let show = $state(false);
+
+	const submitLogin = (event: SubmitEvent) => {
+		event.preventDefault();
+		// Handle login logic here
+		console.log('Login submitted');
+		console.log(event);
+		alert('Login submitted');
+	};
 </script>
 
 <div class="flex h-dvh justify-center items-center">
@@ -25,17 +33,17 @@
 				<LanguageSwitcher />
 			</div>
 		</div>
-		<form class="m-2 space-y-3" action="/">
+		<form class="m-2 space-y-3" onsubmit={submitLogin}>
 			<div>
-				<Label class="space-y-2">Email</Label>
-				<Input type="email" name="email" placeholder="name@company.com" required />
+				<Label class="space-y-2" for="email">Email</Label>
+				<Input type="email" id="email" name="email" placeholder="name@company.com" required />
 			</div>
 
 			<div>
 				<Label for="show-password" class="space-y-2">password</Label>
 				<ButtonGroup class="w-full">
 					<InputAddon>
-						<button onclick={() => (show = !show)}>
+						<button onclick={() => (show = !show)} type="button">
 							{#if show}
 								<EyeOutline class="h-5 w-5" />
 							{:else}
